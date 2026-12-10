@@ -58,10 +58,10 @@ const Navbar = () => {
                         <Icon icon='coolicons:arrow-left' className='h-5 w-5 sm:hidden'/>
                         <p>Back</p>
                     </div>
-                    <NavLink onClick={()=>setVisible(false)} className='py-2 pl-6 border border-gray-100 text-sm'to={'/'}>Home</NavLink>
-                    <NavLink onClick={()=>setVisible(false)} className='py-2 pl-6 border border-gray-100 text-sm'to={'/collection'}>Collection</NavLink>
-                    <NavLink onClick={()=>setVisible(false)} className='py-2 pl-6 border border-gray-100 text-sm'to={'/about'}>About</NavLink>
-                    <NavLink onClick={()=>setVisible(false)} className='py-2 pl-6 border border-gray-100 text-sm'to={'/contact'}>Contact</NavLink>
+                    <NavLink onClick={()=>setVisible(false)} className={pathname === '/' ? 'bg-primary text-white py-2 pl-6 border border-gray-100 text-sm' : 'py-2 pl-6 border border-gray-100 text-sm'} to={'/'}>Home</NavLink>
+                    <NavLink onClick={()=>setVisible(false)} className={pathname === '/collection' ? 'bg-primary text-white py-2 pl-6 border border-gray-100 text-sm' : 'py-2 pl-6 border border-gray-100 text-sm'} to={'/collection'}>Collection</NavLink>
+                    <NavLink onClick={()=>setVisible(false)} className={pathname === '/about' ? 'bg-primary text-white py-2 pl-6 border border-gray-100 text-sm' : 'py-2 pl-6 border border-gray-100 text-sm'} to={'/about'}>About</NavLink>
+                    <NavLink onClick={()=>setVisible(false)} className={pathname === '/contact' ? 'bg-primary text-white py-2 pl-6 border border-gray-100 text-sm' : 'py-2 pl-6 border border-gray-100 text-sm'} to={'/contact'}>Contact</NavLink>
 
                 </div>
             </div>
