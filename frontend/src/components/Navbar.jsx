@@ -1,9 +1,12 @@
 import { assets } from '../assets/assets.js'
 import { NavLink, useLocation, Link } from 'react-router-dom'
 import { Icon } from '@iconify/react';
-import { useState } from 'react';
+import { useContext, useState } from 'react';
+import { ShopContext } from '../context/ShopContext.jsx';
 
 const Navbar = () => {
+
+    const { search, setSearch, showSearch, setShowSearch } = useContext(ShopContext);
 
     const [visible, setVisible] = useState(false);
 
@@ -32,7 +35,7 @@ const Navbar = () => {
             </ul>
 
             <div className='flex gap-6 items-center'>
-                <Icon icon='gravity-ui:magnifier' className='h-5 w-5 cursor-pointer' />
+                <Icon icon='gravity-ui:magnifier' onClick={()=>setShowSearch(true)} className='h-5 w-5 cursor-pointer' />
 
                 <div className='group relative'>
                     <Icon icon='gravity-ui:person' className='h-5 w-5 cursor-pointer' />
