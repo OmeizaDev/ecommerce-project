@@ -6,7 +6,7 @@ import { ShopContext } from '../context/ShopContext.jsx';
 
 const Navbar = () => {
 
-    const { search, setSearch, showSearch, setShowSearch } = useContext(ShopContext);
+    const { search, setSearch, showSearch, setShowSearch, getCartCount } = useContext(ShopContext);
 
     const [visible, setVisible] = useState(false);
 
@@ -49,7 +49,7 @@ const Navbar = () => {
                 </div>
                 <Link to='./cart' className='relative'>
                     <Icon icon='boxicons:basket' className='h-6 w-6 cursor-pointer' />
-                    <p className='absolute -right-1.25 -bottom-1.25 w-4 text-center leading-4 bg-red-600 text-white aspect-square rounded-full text-[8px]'>10</p>
+                    <p className='absolute -right-1.25 -bottom-1.25 w-4 text-center leading-4 bg-red-600 text-white aspect-square rounded-full text-[8px]'>{getCartCount()}</p>
                 </Link>
                 <Icon icon='coolicons:menu-double' onClick={()=>setVisible(true)} className='h-6 w-6 cursor-pointer sm:hidden'/>
             </div>

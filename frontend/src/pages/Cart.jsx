@@ -1,6 +1,62 @@
+import { useContext, useEffect, useState } from "react"
+import { ShopContext } from "../context/ShopContext"
+import Title from "../components/Title";
+import { Icon } from "@iconify/react";
+
+
 const Cart = () => {
+
+  const { products, currency, cartItems, updateQuantity } = useContext(ShopContext);
+
+  const [cartData, setCartData] = useState([]);
+
+  useEffect(() => {
+    const tempData = [];
+    for (const items in cartItems) {
+      for (const item in cartItems[items]) {
+        if (cartItems[items][item] > 0) {
+          tempData.push({
+            _id: items,
+            size: item,
+            quantity: cartItems[items][item]
+          })
+        }
+      }
+    }
+    setCartData(tempData);
+
+  }, [cartItems])
+
   return (
-    <div>Cart</div>
+    <div className="borter-t pt-14">
+
+      <div className="text-2xl mb-3">
+        <Title Text1={'YOUR'} Text2={'CART'} />
+      </div>
+      <div>
+        {
+          cartData.map((item, index) => {
+            const productData = products.find((product) => product._id === item._id);
+            return (
+              <div key={index} className="p-4 border border-gray-300 mb-2 rounded-lg text-gray-700 grid grid-cols-[4fr_0.5fr_0.5fr] sm:grid-cols-[4fr_2fr_0.5fr] items-center gap-4">
+                <div className="flex items-start gap-6">
+                  <img className='rounded-lg w-16 sm:w-20' src={productData.image[0]} alt="" />
+                  <div>
+                    <p className="text-xs font-semibold sm:text-lg">{productData.name}</p>
+                    <div className="flex items-center gap-4 mt-3">
+                      <p className="font-medium text-lg">{currency}{productData.price}</p>
+                      <p className="rounded px-2 sm:px-3 sm:py-1 bg-gray-100">{item.size}</p>
+                    </div>
+                  </div>
+                </div>
+                <input onChange={(e)=> e.target.value === '' || e.target.value === '0' ? null : updateQuantity(item._id,item.size, Number(e.target.value))} className="border border-gray-200 rounded-lg focus:outline-none focus:border-primary max-w-10 sm:max-w-20 px-1 sm:px-2 py-1" type="number" min={1} defaultValue={item.quantity} />
+                <Icon icon='gravity-ui:trash-bin' onClick={()=>updateQuantity(item._id, item.size, 0)} className="w-4.5 h-4.5 cursor-pointer"/>
+              </div>
+            )
+          })
+        }
+      </div>
+    </div>
   )
 }
 

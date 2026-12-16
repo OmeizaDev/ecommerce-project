@@ -4,7 +4,9 @@
 *{
   font-family: "Inter", sans-serif;
 }
-
+::-webkit-scrollbar{
+  display: none;
+}
 @theme {
   --color-primary: #fd7c03;
 }
