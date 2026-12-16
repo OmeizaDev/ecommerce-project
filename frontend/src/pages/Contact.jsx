@@ -1,6 +1,8 @@
 const Contact = () => {
   return (
-    <div>Contact</div>
+    <div>
+      Coming Soon
+    </div>
   )
 }
 

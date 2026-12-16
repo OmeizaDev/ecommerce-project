@@ -1,8 +1,32 @@
+import { useContext } from "react"
+import { ShopContext } from "../context/ShopContext"
+import Title from "./Title";
 
 const CartTotal = () => {
-  return (
-    <div>CartTotal</div>
-  )
+    const { currency, delivery_fee, getCartAmount } = useContext(ShopContext);
+
+    return (
+        <div className="w-full">
+            <div className="text-2xl">
+                <Title Text1={'CART'} Text2={'TOTALS'} />
+
+            </div>
+            <div className="flex flex-col gap-3 text-sm">
+                <div className="flex justify-between">
+                    <p>SubTotal</p>
+                    <p>{currency}{getCartAmount()}.00</p>
+                </div>
+                <div className="flex justify-between">
+                    <p>Shipping Fee</p>
+                    <p>{currency} {delivery_fee}</p>
+                </div>
+                <div className="flex justify-between">
+                    <b>Total</b>
+                    <b>{currency}{getCartAmount() === 0 ? 0 : getCartAmount() + delivery_fee}</b>
+                </div>
+            </div>
+        </div>
+    )
 }
 
 export default CartTotal
